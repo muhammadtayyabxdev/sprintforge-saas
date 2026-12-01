@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: sprintforge-api
+    runtime: node
+    rootDir: backend
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    startCommand: node dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8000
+      - key: MONGO_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_EXPIRES_IN
+        value: 1d
+      - key: GOOGLE_CLIENT_ID
+        value: placeholder_google_client_id
+      - key: GOOGLE_CLIENT_SECRET
+        value: placeholder_google_client_secret
+      - key: GOOGLE_CALLBACK_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: FRONTEND_GOOGLE_CALLBACK_URL
+        sync: false

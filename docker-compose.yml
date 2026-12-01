@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: sprintforge-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - sprintforge_mongo_data:/data/db
+    healthcheck:
+      test: >
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: sprintforge-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/sprintforge_db?replicaSet=rs0
+      SESSION_SECRET: change-this-to-a-64-char-random-secret
+      SESSION_EXPIRES_IN: 1d
+      GOOGLE_CLIENT_ID: placeholder_google_client_id
+      GOOGLE_CLIENT_SECRET: placeholder_google_client_secret
+      GOOGLE_CALLBACK_URL: http://localhost:8000/api/auth/google/callback
+      FRONTEND_ORIGIN: http://localhost:5173
+      FRONTEND_GOOGLE_CALLBACK_URL: http://localhost:5173/google/callback
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api
+    container_name: sprintforge-client
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  sprintforge_mongo_data:
