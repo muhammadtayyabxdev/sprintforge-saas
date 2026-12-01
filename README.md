@@ -126,5 +126,6 @@ pnpm run build
 
 ---
 
-## License Attribution
-Original educational starter architecture derived under the portfolio-use terms documented in [TECHWITHEMMA-LICENSE.md](./TECHWITHEMMA-LICENSE.md).
+## Architecture Ownership & License Notice
+- **Author & Engineering Extension:** Built and extended by **Muhammad Tayyab** ([`muhammadtayyabxdev`](https://github.com/muhammadtayyabxdev)) — including Sprint Planning & Burndown Charts, Reports & Velocity Analytics, Secure Magic-Byte Task File Attachments, Task Detail Drawer (Subtasks + Threaded Comments), Socket.IO Real-Time Collaboration, Workspace Activity Audit Trail, Security Hardening, Swiss-Monochrome UI Overhaul, Supertest Integration Suite, Docker Compose, and GitHub Actions CI.
+- **Starter Baseline License:** Initial starter scaffolding is retained strictly under the personal portfolio/employment terms documented in [TECHWITHEMMA-LICENSE.md](./TECHWITHEMMA-LICENSE.md).

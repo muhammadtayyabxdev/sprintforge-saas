@@ -16,6 +16,8 @@ process.env.GOOGLE_CALLBACK_URL =
 process.env.FRONTEND_ORIGIN = "http://localhost:5173";
 process.env.FRONTEND_GOOGLE_CALLBACK_URL =
   "http://localhost:5173/google/callback";
+process.env.MONGO_URI =
+  process.env.MONGO_URI || "mongodb://127.0.0.1:27017/sprintforge_test";
 
 let replSet: MongoMemoryReplSet;
 

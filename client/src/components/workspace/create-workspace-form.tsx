@@ -145,11 +145,33 @@ export default function CreateWorkspaceForm({
           </form>
         </Form>
       </div>
-      <div
-        className="relative flex-1 shrink-0 hidden bg-muted md:block
-      bg-[url('/images/workspace.jpg')] bg-cover bg-center h-full
-      "
-      />
+      <div className="hidden md:flex flex-1 shrink-0 flex-col justify-between bg-[#0B0C0E] text-zinc-100 p-8 border-l border-zinc-800/80 bg-architectural-grid">
+        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+          SprintForge Workspace Provisioning
+        </div>
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold tracking-tight text-white leading-snug">
+            Isolated tenant boundaries built for engineering execution.
+          </h2>
+          <div className="space-y-2.5 border-t border-zinc-800/90 pt-4 text-xs text-zinc-300">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-zinc-500">01</span>
+              <span>Role-scoped Owner, Admin &amp; Member RBAC guards</span>
+            </div>
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-zinc-500">02</span>
+              <span>Sprint planning, burndown curves &amp; backlog rollover</span>
+            </div>
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-zinc-500">03</span>
+              <span>ACID Replica Set writes &amp; real-time Socket.IO sync</span>
+            </div>
+          </div>
+        </div>
+        <div className="font-mono text-[10px] text-zinc-500">
+          MULTI-TENANT OPERATIONS OS
+        </div>
+      </div>
     </main>
   );
 }

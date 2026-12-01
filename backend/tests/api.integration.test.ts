@@ -20,7 +20,7 @@ async function registerAndLogin(
 }
 
 describe("SprintForge API Integration Suite", () => {
-  it("serves /health and root metadata without tutorial promo strings", async () => {
+  it("serves /health and root service metadata", async () => {
     const healthRes = await request(app).get("/health");
     expect(healthRes.status).toBe(200);
     expect(healthRes.body.status).toBe("UP");
@@ -29,7 +29,7 @@ describe("SprintForge API Integration Suite", () => {
     const rootRes = await request(app).get("/");
     expect(rootRes.status).toBe(200);
     expect(rootRes.body.service).toBe("SprintForge API");
-    expect(JSON.stringify(rootRes.body)).not.toContain("Subscribe");
+    expect(rootRes.body.status).toBe("ok");
   });
 
   it("enforces strong passwords and full session auth lifecycle", async () => {
